@@ -77,11 +77,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ABOUT */}
-      <About />
 
       {/* UNIVERSITY */}
       <UniversityPreview />
+      
+      
+      {/* ABOUT */}
+      <About />
+
+      
 
       {/* DIARY AI */}
       <section className="px-6 py-24 md:py-32">
