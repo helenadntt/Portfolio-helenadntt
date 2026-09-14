@@ -1,6 +1,6 @@
 <div align="center">
 
-# helenantt.
+# helenadntt.
 
 ### a digital diary of code, ideas, experiments & things I'm building.
 
@@ -22,7 +22,7 @@
 
 # 📖 About the project
 
-**helenantt.** is my personal portfolio — but I didn't want to build another portfolio.
+**helenadntt.** is my personal portfolio — but I didn't want to build another portfolio.
 
 I wanted to build a **digital diary**.
 
@@ -107,7 +107,7 @@ The result is intentionally different from a traditional developer portfolio.
 The portfolio is organized as a digital diary.
 
 ```text
-helenantt.
+helenadntt.
 │
 ├── 🏠 Home
 │   ├── Introduction
@@ -279,7 +279,7 @@ The objective is not to add AI just for the sake of having AI.
 The current project follows a modular Next.js structure.
 
 ```text
-helenantt/
+helenadntt/
 │
 ├── app/
 │   ├── globals.css
@@ -334,13 +334,13 @@ Want to open the diary locally?
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/lenadntt/helenantt.git
+git clone https://github.com/lenadntt/helenadntt.git
 ```
 
 ### 2. Enter the project
 
 ```bash
-cd helenantt
+cd helenadntt
 ```
 
 ### 3. Install dependencies
@@ -759,6 +759,6 @@ made with curiosity, monster & questionable debugging decisions.
 
 <br />
 
-**helenantt © 2026**
+**helenadntt © 2026**
 
 </div>
