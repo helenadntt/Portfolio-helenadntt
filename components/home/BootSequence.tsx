@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { useLang } from "@/components/experience/LangProvider";
 
 const LINES = ["Loading personality...", "Loading creativity...", "Loading ambition...", "Loading curiosity...", "System ready."];
 const SEEN_KEY = "helena.exe:booted";
@@ -21,6 +22,7 @@ export default function BootSequence() {
     },
     () => false,
   );
+  const { t } = useLang();
   const [done, setDone] = useState(false);
   const [step, setStep] = useState(0);
   const visible = shouldBoot && !done;
@@ -60,7 +62,7 @@ export default function BootSequence() {
             setDone(true);
           }}
           role="status"
-          aria-label="Starting HELENA.EXE"
+          aria-label={t("Starting HELENA.EXE", "Iniciando HELENA.EXE")}
         >
           <div className="w-[min(88vw,480px)] font-mono">
             <p className="font-display text-5xl font-extrabold tracking-tight text-cream md:text-6xl">
@@ -86,7 +88,7 @@ export default function BootSequence() {
                 </motion.li>
               ))}
             </ul>
-            <p className="mt-10 text-[11px] uppercase tracking-[0.3em] text-cream/35">Click or press any key to skip</p>
+            <p className="mt-10 text-[11px] uppercase tracking-[0.3em] text-cream/35">{t("Click or press any key to skip", "Clique ou aperte qualquer tecla para pular")}</p>
           </div>
         </motion.div>
       )}

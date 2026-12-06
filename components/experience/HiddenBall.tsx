@@ -1,9 +1,11 @@
 "use client";
 
 import { openRally, unlock } from "@/lib/store";
+import { useLang } from "./LangProvider";
 
 /** The small floating volleyball that opens Rally Mode. Deliberately unlabeled visually. */
 export default function HiddenBall({ className = "", size = 28 }: { className?: string; size?: number }) {
+  const { t } = useLang();
   return (
     <button
       type="button"
@@ -11,7 +13,7 @@ export default function HiddenBall({ className = "", size = 28 }: { className?: 
         unlock("ball-hunter");
         openRally();
       }}
-      aria-label="A volleyball. What happens if you touch it?"
+      aria-label={t("A volleyball. What happens if you touch it?", "Uma bola. O que acontece se você tocar nela?")}
       title="…"
       className={`float rounded-full opacity-70 transition hover:scale-125 hover:opacity-100 ${className}`}
     >

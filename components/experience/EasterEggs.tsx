@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { openRally, unlock } from "@/lib/store";
+import { useLang } from "./LangProvider";
 
 const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
 
@@ -11,6 +12,7 @@ let consoleShown = false;
 /** Global hidden interactions: Konami code + a message for curious developers. */
 export default function EasterEggs() {
   const [cheat, setCheat] = useState(false);
+  const { t } = useLang();
 
   useEffect(() => {
     if (consoleShown) return;
@@ -52,7 +54,7 @@ export default function EasterEggs() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           role="alertdialog"
-          aria-label="Cheat code accepted"
+          aria-label={t("Cheat code accepted", "Código secreto aceito")}
         >
           <motion.div
             initial={{ scale: 0.4, rotate: -10 }}
@@ -60,9 +62,11 @@ export default function EasterEggs() {
             transition={{ type: "spring", stiffness: 300, damping: 14 }}
             className="mx-4 max-w-md rounded-3xl border-4 border-lavender bg-plum p-8 text-center shadow-[0_0_80px_rgb(169_139_203/0.6)]"
           >
-            <p className="font-mono text-xs uppercase tracking-[0.4em] text-lavender">Cheat code accepted</p>
-            <p className="mt-3 font-display text-4xl font-extrabold">+∞ CURIOSITY</p>
-            <p className="mt-3 text-sm text-cream/75">You clearly grew up with a controller in hand. Bonus level unlocked:</p>
+            <p className="font-mono text-xs uppercase tracking-[0.4em] text-lavender">{t("Cheat code accepted", "Código secreto aceito")}</p>
+            <p className="mt-3 font-display text-4xl font-extrabold">{t("+∞ CURIOSITY", "+∞ CURIOSIDADE")}</p>
+            <p className="mt-3 text-sm text-cream/75">
+              {t("You clearly grew up with a controller in hand. Bonus level unlocked:", "Dá para ver que você cresceu com um controle na mão. Fase bônus desbloqueada:")}
+            </p>
             <button
               type="button"
               autoFocus
@@ -72,7 +76,7 @@ export default function EasterEggs() {
               }}
               className="mt-6 rounded-full bg-cream px-6 py-3 font-bold text-ink hover:bg-orange"
             >
-              Enter Rally Mode →
+              {t("Enter Rally Mode →", "Entrar no Rally Mode →")}
             </button>
           </motion.div>
         </motion.div>

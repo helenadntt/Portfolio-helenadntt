@@ -1,10 +1,15 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { DEFAULT_LANG, hasLocale, LOCALES, tr, type Lang } from "@/lib/i18n";
 
 export const alt = "HELENA.EXE — Helena Trombetta: Computer Science student, developer, athlete, model and leader";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+export function generateStaticParams() {
+  return LOCALES.map((lang) => ({ lang }));
+}
 
 const portrait = await readFile(join(process.cwd(), "assets/og-portrait.jpg"));
 const portraitSrc = `data:image/jpeg;base64,${portrait.toString("base64")}`;
@@ -16,7 +21,11 @@ const MODES = [
   ["04", "LEADER", "#C66B4E"],
 ] as const;
 
-export default function Image() {
+export default async function Image({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang: raw } = await params;
+  const lang: Lang = hasLocale(raw) ? raw : DEFAULT_LANG;
+  const t = (en: string, pt: string) => tr(lang, en, pt);
+
   return new ImageResponse(
     (
       <div
@@ -38,13 +47,15 @@ export default function Image() {
           </div>
 
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 22, letterSpacing: 6, color: "#A98BCB" }}>SELECT YOUR CAREER MODE</div>
+            <div style={{ fontSize: 22, letterSpacing: 6, color: "#A98BCB" }}>{t("SELECT YOUR CAREER MODE", "ESCOLHA SEU MODO DE CARREIRA")}</div>
             <div style={{ display: "flex", flexDirection: "column", fontSize: 76, fontWeight: 800, lineHeight: 0.95, marginTop: 18, letterSpacing: -2 }}>
-              <span>NOT JUST CODE.</span>
-              <span style={{ color: "#C66B4E" }}>A LITTLE BIT OF</span>
-              <span style={{ color: "#C66B4E" }}>EVERYTHING.</span>
+              <span>{t("NOT JUST CODE.", "NÃO SÓ CÓDIGO.")}</span>
+              <span style={{ color: "#C66B4E" }}>{t("A LITTLE BIT OF", "UM POUCO DE")}</span>
+              <span style={{ color: "#C66B4E" }}>{t("EVERYTHING.", "TUDO.")}</span>
             </div>
-            <div style={{ fontSize: 24, marginTop: 24, color: "rgba(246,240,231,0.75)" }}>Helena Trombetta · Developer · Athlete · Leader</div>
+            <div style={{ fontSize: 24, marginTop: 24, color: "rgba(246,240,231,0.75)" }}>
+              {t("Helena Trombetta · Developer · Athlete · Leader", "Helena Trombetta · Dev · Atleta · Líder")}
+            </div>
           </div>
 
           <div style={{ display: "flex", gap: 12 }}>

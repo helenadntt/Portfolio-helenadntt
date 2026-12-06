@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
-import ModeLink from "@/components/experience/ModeLink";
+"use client";
+
 import HiddenBall from "@/components/experience/HiddenBall";
+import { useLang } from "@/components/experience/LangProvider";
+import ModeLink from "@/components/experience/ModeLink";
 import { MODES } from "@/lib/modes";
 
-export const metadata: Metadata = {
-  title: "404 — Process not found",
-  robots: { index: false },
-};
+export default function NotFoundView() {
+  const { t } = useLang();
 
-export default function NotFound() {
   return (
     <main id="main" className="relative flex min-h-[100svh] items-center px-5 pb-16 pt-32 md:px-8">
       <div className="mx-auto w-full max-w-5xl">
@@ -20,10 +19,15 @@ export default function NotFound() {
             <span className="ml-3 text-xs text-cream/50">visitor@helena.exe: ~/???</span>
           </div>
           <div className="space-y-1 p-6 leading-7">
-            <p className="text-cream">➜ ~ open this-page</p>
-            <p className="text-terracotta">Error 404: process not found.</p>
-            <p className="text-cream/55">The page you tried to run doesn&apos;t exist in this universe — or it&apos;s still being built.</p>
-            <p className="text-cream/55">Missed like a ball out of bounds. Pick another dimension:</p>
+            <p className="text-cream">➜ ~ open {t("this-page", "esta-pagina")}</p>
+            <p className="text-terracotta">{t("Error 404: process not found.", "Erro 404: processo não encontrado.")}</p>
+            <p className="text-cream/55">
+              {t(
+                "The page you tried to run doesn't exist in this universe — or it's still being built.",
+                "A página que você tentou rodar não existe neste universo — ou ainda está sendo construída.",
+              )}
+            </p>
+            <p className="text-cream/55">{t("Missed like a ball out of bounds. Pick another dimension:", "Foi pra fora da quadra. Escolha outra dimensão:")}</p>
           </div>
         </div>
 
@@ -35,7 +39,9 @@ export default function NotFound() {
           {MODES.map((m) => (
             <li key={m.id}>
               <ModeLink to={m.id} className="block rounded-2xl border border-cream/10 p-5 transition hover:border-cream/30 hover:bg-cream/5">
-                <span className="block font-mono text-[10px] text-cream/40">MODE {m.number}</span>
+                <span className="block font-mono text-[10px] text-cream/40">
+                  {t("MODE", "MODO")} {m.number}
+                </span>
                 <span className="block font-display text-xl font-bold" style={{ color: m.accent }}>
                   {m.name}
                 </span>
@@ -45,10 +51,10 @@ export default function NotFound() {
         </ul>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <ModeLink to="home" className="rounded-full bg-cream px-6 py-3 font-bold text-ink transition hover:bg-terracotta hover:text-cream">
-            Back to career select
+            {t("Back to career select", "Voltar à escolha de carreira")}
           </ModeLink>
           <span className="flex items-center gap-2 font-mono text-xs text-cream/40">
-            or rescue the ball <HiddenBall size={22} />
+            {t("or rescue the ball", "ou salve a bola")} <HiddenBall size={22} />
           </span>
         </div>
       </div>

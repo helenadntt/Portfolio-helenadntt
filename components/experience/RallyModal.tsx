@@ -5,9 +5,11 @@ import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import RallyGame from "@/components/athlete/RallyGame";
 import { closeRally, useExperience } from "@/lib/store";
+import { useLang } from "./LangProvider";
 
 export default function RallyModal() {
   const { rallyOpen } = useExperience();
+  const { t } = useLang();
   const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -67,7 +69,7 @@ export default function RallyModal() {
               <button
                 type="button"
                 onClick={closeRally}
-                aria-label="Close Rally Mode"
+                aria-label={t("Close Rally Mode", "Fechar o Rally Mode")}
                 className="grid h-9 w-9 place-items-center rounded-full bg-cream/10 text-cream hover:bg-cream hover:text-ink"
               >
                 <X size={18} />

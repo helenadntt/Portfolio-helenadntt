@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import { destinationHref, MODE_BY_ID, type Destination } from "@/lib/modes";
+import { useLang } from "./LangProvider";
 
 type Ctx = { goTo: (dest: Destination, hash?: string) => void };
 const TransitionContext = createContext<Ctx>({ goTo: () => {} });
@@ -19,13 +20,15 @@ export default function TransitionProvider({ children }: { children: ReactNode }
   const router = useRouter();
   const pathname = usePathname();
   const reduce = useReducedMotion();
+  const { lang } = useLang();
   const [active, setActive] = useState<Destination | null>(null);
   const timers = useRef<number[]>([]);
 
   const goTo = useCallback(
     (dest: Destination, hash?: string) => {
-      const href = destinationHref(dest) + (hash ? `#${hash}` : "");
-      if (destinationHref(dest) === pathname) {
+      const base = destinationHref(dest, lang);
+      const href = base + (hash ? `#${hash}` : "");
+      if (base === pathname) {
         if (hash) document.getElementById(hash)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
         else window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
         return;
@@ -35,14 +38,14 @@ export default function TransitionProvider({ children }: { children: ReactNode }
         return;
       }
       timers.current.forEach(clearTimeout);
-      router.prefetch(destinationHref(dest));
+      router.prefetch(base);
       setActive(dest);
       timers.current = [
         window.setTimeout(() => router.push(href), IN_MS),
         window.setTimeout(() => setActive(null), IN_MS + HOLD_MS),
       ];
     },
-    [pathname, reduce, router],
+    [lang, pathname, reduce, router],
   );
 
   return (
@@ -58,14 +61,17 @@ export default function TransitionProvider({ children }: { children: ReactNode }
 /* ------------------------------------------------------------------ */
 
 function Overlay({ dest }: { dest: Destination }) {
+  const { t } = useLang();
   const label =
     dest === "home"
-      ? "CAREER SELECT"
+      ? t("CAREER SELECT", "ESCOLHA DE CARREIRA")
       : dest === "all-access"
         ? "ALL ACCESS"
         : dest === "contact"
-          ? "OPENING CHANNEL"
-          : MODE_BY_ID[dest].name.toUpperCase();
+          ? t("OPENING CHANNEL", "ABRINDO CANAL")
+          : dest === "cv"
+            ? "CV"
+            : MODE_BY_ID[dest].name.toUpperCase();
 
   return (
     <motion.div
@@ -75,12 +81,14 @@ function Overlay({ dest }: { dest: Destination }) {
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.35 } }}
     >
-      <span className="sr-only">Loading {label}</span>
+      <span className="sr-only">
+        {t("Loading", "Carregando")} {label}
+      </span>
       {dest === "tech" && <TechOverlay />}
       {dest === "model" && <ModelOverlay />}
-      {dest === "athlete" && <AthleteOverlay />}
+      {dest === "athlete" && <AthleteOverlay label={t("NOW ENTERING", "ENTRANDO EM")} />}
       {dest === "leader" && <LeaderOverlay />}
-      {(dest === "home" || dest === "all-access" || dest === "contact") && <DefaultOverlay label={label} />}
+      {(dest === "home" || dest === "all-access" || dest === "contact" || dest === "cv") && <DefaultOverlay label={label} />}
     </motion.div>
   );
 }
@@ -141,7 +149,7 @@ function ModelOverlay() {
   );
 }
 
-function AthleteOverlay() {
+function AthleteOverlay({ label }: { label: string }) {
   return (
     <motion.div
       className="relative h-full w-full bg-orange"
@@ -157,7 +165,7 @@ function AthleteOverlay() {
       />
       <div className="absolute inset-0 grid place-items-center">
         <div className="rounded-xl border-4 border-ink bg-ink px-8 py-4 font-mono text-cream">
-          <p className="text-xs tracking-[0.4em] text-orange">NOW ENTERING</p>
+          <p className="text-xs tracking-[0.4em] text-orange">{label}</p>
           <p className="font-display text-4xl font-extrabold md:text-6xl">ATHLETE · 03</p>
         </div>
       </div>

@@ -2,6 +2,8 @@
 
 import { ChevronLeft, ChevronRight, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLang } from "@/components/experience/LangProvider";
+import { tr } from "@/lib/i18n";
 import { sfx } from "@/lib/sound";
 import { setMuted, setRallyBest, unlock, useExperience } from "@/lib/store";
 
@@ -79,6 +81,7 @@ export default function RallyGame({ autoFocus = false }: { autoFocus?: boolean }
   const keys = useRef({ left: false, right: false });
   const bestAtStart = useRef(0);
   const { rallyBest, muted } = useExperience();
+  const { lang, t: say } = useLang();
   const mutedRef = useRef(muted);
   const [phase, setPhase] = useState<Phase>("idle");
   const [touches, setTouches] = useState(0);
@@ -102,10 +105,10 @@ export default function RallyGame({ autoFocus = false }: { autoFocus?: boolean }
     setStreak(0);
     setResult(null);
     setPhase("playing");
-    setAnnounce("Rally started. Keep the ball in the air.");
+    setAnnounce(say("Rally started. Keep the ball in the air.", "Rally começou. Mantenha a bola no ar."));
     play(sfx.start);
     wrapRef.current?.focus();
-  }, [play, rallyBest]);
+  }, [play, rallyBest, say]);
 
   /* ---------------------------- game loop ---------------------------- */
   useEffect(() => {
@@ -155,7 +158,10 @@ export default function RallyGame({ autoFocus = false }: { autoFocus?: boolean }
         play(sfx.milestone);
       }
       setResult({ touches: g.touches, record, bestStreak: g.bestStreak });
-      setAnnounce(`Rally over. ${g.touches} touches.${record ? " New personal record!" : ""}`);
+      setAnnounce(
+        tr(lang, `Rally over. ${g.touches} touches.`, `Fim do rally. ${g.touches} toques.`) +
+          (record ? tr(lang, " New personal record!", " Novo recorde pessoal!") : ""),
+      );
       setPhase("over");
     }
 
@@ -231,7 +237,7 @@ export default function RallyGame({ autoFocus = false }: { autoFocus?: boolean }
         }
         setTouches(g.touches);
         setStreak(g.streak);
-        if (t % 5 === 0) setAnnounce(`${t} touches`);
+        if (t % 5 === 0) setAnnounce(tr(lang, `${t} touches`, `${t} toques`));
       }
 
       if (g.by - BALL_R > H) {
@@ -382,7 +388,7 @@ export default function RallyGame({ autoFocus = false }: { autoFocus?: boolean }
 
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [phase, play]);
+  }, [phase, play, lang]);
 
   /* ---------------------------- controls ---------------------------- */
   useEffect(() => {
@@ -434,16 +440,16 @@ export default function RallyGame({ autoFocus = false }: { autoFocus?: boolean }
     <div
       ref={wrapRef}
       tabIndex={0}
-      aria-label="Rally Mode game. Use left and right arrow keys or drag to move. Space to start."
+      aria-label={say("Rally Mode game. Use left and right arrow keys or drag to move. Space to start.", "Jogo Rally Mode. Use as setas esquerda e direita ou arraste para mover. Espaço para começar.")}
       className="mx-auto w-full max-w-[420px] select-none rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-orange"
     >
       {/* scoreboard */}
       <div className="grid grid-cols-4 gap-1 rounded-t-[28px] bg-ink px-3 py-2 font-mono text-cream">
         {[
-          ["Touches", touches],
-          ["Streak", streak],
-          ["Level", level],
-          ["Best", best],
+          [say("Touches", "Toques"), touches],
+          [say("Streak", "Sequência"), streak],
+          [say("Level", "Nível"), level],
+          [say("Best", "Recorde"), best],
         ].map(([label, v]) => (
           <div key={label} className="text-center">
             <p className="text-[9px] uppercase tracking-widest text-orange">{label}</p>
@@ -456,7 +462,7 @@ export default function RallyGame({ autoFocus = false }: { autoFocus?: boolean }
         <canvas
           ref={canvasRef}
           role="img"
-          aria-label={`Futevôlei court. ${touches} touches.`}
+          aria-label={say(`Futevôlei court. ${touches} touches.`, `Quadra de futevôlei. ${touches} toques.`)}
           className="block aspect-[2/3] w-full touch-none bg-plum"
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId);
@@ -472,21 +478,24 @@ export default function RallyGame({ autoFocus = false }: { autoFocus?: boolean }
             {phase === "idle" ? (
               <>
                 <p className="font-mono text-[11px] uppercase tracking-[0.4em] text-orange">Rally Mode</p>
-                <p className="font-display text-3xl font-extrabold leading-tight">Can you keep the rally alive?</p>
+                <p className="font-display text-3xl font-extrabold leading-tight">{say("Can you keep the rally alive?", "Você consegue manter o rally vivo?")}</p>
                 <p className="max-w-[260px] text-sm text-cream/75">
-                  No hands — it&apos;s futevôlei. Move with ← → / A D, drag on the court or use the buttons. Hit the center for a PERFECT.
+                  {say(
+                    "No hands — it's futevôlei. Move with ← → / A D, drag on the court or use the buttons. Hit the center for a PERFECT.",
+                    "Sem as mãos — é futevôlei. Mova com ← → / A D, arraste na quadra ou use os botões. Acerte o centro para um PERFECT.",
+                  )}
                 </p>
               </>
             ) : (
               <>
-                <p className="font-mono text-[11px] uppercase tracking-[0.4em] text-orange">Rally over</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.4em] text-orange">{say("Rally over", "Fim do rally")}</p>
                 <p className="font-display text-6xl font-extrabold tabular-nums">{result?.touches ?? 0}</p>
                 <p className="text-sm text-cream/75">
-                  touches · best perfect streak {result?.bestStreak ?? 0}
+                  {say("touches · best perfect streak", "toques · melhor sequência perfeita")} {result?.bestStreak ?? 0}
                 </p>
                 {result?.record && (
                   <p className="rounded-full bg-orange px-4 py-1 font-mono text-xs font-bold uppercase tracking-widest text-ink">
-                    New personal record
+                    {say("New personal record", "Novo recorde pessoal")}
                   </p>
                 )}
               </>
@@ -497,7 +506,7 @@ export default function RallyGame({ autoFocus = false }: { autoFocus?: boolean }
               className="mt-2 flex items-center gap-2 rounded-full bg-cream px-6 py-3 font-bold text-ink transition hover:bg-orange"
             >
               {phase === "idle" ? <Play size={16} aria-hidden /> : <RotateCcw size={16} aria-hidden />}
-              {phase === "idle" ? "Start rally" : "Play again"}
+              {phase === "idle" ? say("Start rally", "Começar rally") : say("Play again", "Jogar de novo")}
             </button>
           </div>
         )}
@@ -507,7 +516,7 @@ export default function RallyGame({ autoFocus = false }: { autoFocus?: boolean }
       <div className="flex items-center justify-between gap-2 rounded-b-[28px] bg-ink p-2">
         <button
           type="button"
-          aria-label="Move left"
+          aria-label={say("Move left", "Mover para a esquerda")}
           className="grid h-14 flex-1 place-items-center rounded-2xl bg-cream/10 text-cream active:bg-orange active:text-ink"
           onPointerDown={() => hold("left", true)}
           onPointerUp={() => hold("left", false)}
@@ -520,14 +529,14 @@ export default function RallyGame({ autoFocus = false }: { autoFocus?: boolean }
           type="button"
           onClick={() => setMuted(!muted)}
           aria-pressed={muted}
-          aria-label={muted ? "Unmute sound" : "Mute sound"}
+          aria-label={muted ? say("Unmute sound", "Ativar som") : say("Mute sound", "Desativar som")}
           className="grid h-14 w-14 place-items-center rounded-2xl text-cream/70 hover:text-cream"
         >
           {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
         </button>
         <button
           type="button"
-          aria-label="Move right"
+          aria-label={say("Move right", "Mover para a direita")}
           className="grid h-14 flex-1 place-items-center rounded-2xl bg-cream/10 text-cream active:bg-orange active:text-ink"
           onPointerDown={() => hold("right", true)}
           onPointerUp={() => hold("right", false)}

@@ -3,8 +3,9 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, FolderGit2, Star, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useLang } from "@/components/experience/LangProvider";
 import { PlaceholderTag } from "@/components/ui/primitives";
-import { PROJECT_CATEGORIES, PROJECTS, SOCIALS, type Project, type ProjectCategory } from "@/lib/content";
+import { CATEGORY_LABEL, PROJECT_CATEGORIES, PROJECTS, SOCIALS, STATUS_LABEL, type Project, type ProjectCategory } from "@/lib/content";
 
 type Repo = { id: number; name: string; description: string | null; html_url: string; language: string | null; stargazers_count: number; updated_at: string; fork: boolean };
 
@@ -18,6 +19,7 @@ const STATUS_COLOR: Record<Project["status"], string> = {
 export default function DevLab() {
   const [filter, setFilter] = useState<ProjectCategory | "All">("All");
   const [open, setOpen] = useState<Project | null>(null);
+  const { t, x } = useLang();
   const shown = PROJECTS.filter((p) => filter === "All" || p.categories.includes(filter));
 
   useEffect(() => {
@@ -29,7 +31,7 @@ export default function DevLab() {
 
   return (
     <div>
-      <div role="toolbar" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
+      <div role="toolbar" aria-label={t("Filter projects by category", "Filtrar projetos por categoria")} className="flex flex-wrap gap-2">
         {(["All", ...PROJECT_CATEGORIES] as const).map((c) => (
           <button
             key={c}
@@ -40,7 +42,7 @@ export default function DevLab() {
               filter === c ? "bg-lavender text-ink" : "border border-cream/15 text-cream/70 hover:border-lavender hover:text-cream"
             }`}
           >
-            {c}
+            {c === "All" ? t("All", "Todos") : x(CATEGORY_LABEL[c])}
           </button>
         ))}
       </div>
@@ -61,17 +63,17 @@ export default function DevLab() {
                   <span className="h-2.5 w-2.5 rounded-full bg-orange/80" aria-hidden />
                   <span className="h-2.5 w-2.5 rounded-full bg-lavender/80" aria-hidden />
                   <span className="ml-2 min-w-0 truncate font-mono text-[11px] text-cream/45">~/lab/{p.slug}</span>
-                  <span className={`ml-auto shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] uppercase ${STATUS_COLOR[p.status]}`}>{p.status}</span>
+                  <span className={`ml-auto shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] uppercase ${STATUS_COLOR[p.status]}`}>{x(STATUS_LABEL[p.status])}</span>
                 </div>
                 <div className="p-6">
-                  <p className="font-display text-3xl font-extrabold">{p.title}</p>
-                  <p className="mt-1 text-cream/60">{p.subtitle}</p>
+                  <p className="font-display text-3xl font-extrabold">{x(p.title)}</p>
+                  <p className="mt-1 text-cream/60">{x(p.subtitle)}</p>
                   {p.placeholder ? (
                     <div className="mt-5">
-                      <PlaceholderTag />
+                      <PlaceholderTag>{t("Coming soon", "Em breve")}</PlaceholderTag>
                     </div>
                   ) : (
-                    <p className="mt-5 line-clamp-2 text-sm leading-6 text-cream/55">{p.purpose}</p>
+                    <p className="mt-5 line-clamp-2 text-sm leading-6 text-cream/55">{x(p.purpose)}</p>
                   )}
                   <ul className="mt-5 flex flex-wrap gap-1.5">
                     {p.stack.map((s) => (
@@ -81,7 +83,7 @@ export default function DevLab() {
                     ))}
                   </ul>
                   <p className="mt-6 font-mono text-[11px] uppercase tracking-widest text-lavender opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
-                    open case study →
+                    {t("open case study →", "abrir o case →")}
                   </p>
                 </div>
               </button>
@@ -112,37 +114,39 @@ export default function DevLab() {
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-lavender">Case study · {open.status}</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-lavender">
+                    {t("Case study", "Case")} · {x(STATUS_LABEL[open.status])}
+                  </p>
                   <h3 id="case-title" className="mt-2 font-display text-4xl font-extrabold">
-                    {open.title}
+                    {x(open.title)}
                   </h3>
-                  <p className="mt-1 text-cream/60">{open.subtitle}</p>
+                  <p className="mt-1 text-cream/60">{x(open.subtitle)}</p>
                 </div>
-                <button type="button" autoFocus onClick={() => setOpen(null)} aria-label="Close case study" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cream/10 hover:bg-cream hover:text-ink">
+                <button type="button" autoFocus onClick={() => setOpen(null)} aria-label={t("Close case study", "Fechar case")} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cream/10 hover:bg-cream hover:text-ink">
                   <X size={18} />
                 </button>
               </div>
               {open.placeholder && (
                 <div className="mt-5">
-                  <PlaceholderTag />
+                  <PlaceholderTag>{t("Coming soon", "Em breve")}</PlaceholderTag>
                 </div>
               )}
               <dl className="mt-8 grid gap-6">
                 {(
                   [
-                    ["Purpose", open.purpose],
-                    ["The problem", open.problem],
-                    ["Process", open.process],
-                    ["My contribution", open.contribution],
+                    [t("Purpose", "Objetivo"), open.purpose],
+                    [t("The problem", "O problema"), open.problem],
+                    [t("Process", "Processo"), open.process],
+                    [t("My contribution", "Minha contribuição"), open.contribution],
                   ] as const
                 ).map(([k, v]) => (
                   <div key={k} className="border-l-2 border-lavender/40 pl-4">
                     <dt className="font-mono text-[11px] uppercase tracking-widest text-cream/45">{k}</dt>
-                    <dd className="mt-1 leading-7 text-cream/85">{v}</dd>
+                    <dd className="mt-1 leading-7 text-cream/85">{x(v)}</dd>
                   </div>
                 ))}
                 <div className="border-l-2 border-lavender/40 pl-4">
-                  <dt className="font-mono text-[11px] uppercase tracking-widest text-cream/45">Technologies</dt>
+                  <dt className="font-mono text-[11px] uppercase tracking-widest text-cream/45">{t("Technologies", "Tecnologias")}</dt>
                   <dd className="mt-2 flex flex-wrap gap-1.5">
                     {open.stack.map((s) => (
                       <span key={s} className="rounded-md bg-lavender/10 px-2 py-1 font-mono text-[11px] text-lavender">
@@ -156,12 +160,12 @@ export default function DevLab() {
                 <div className="mt-8 flex flex-wrap gap-3">
                   {open.live && (
                     <a href={open.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-lavender px-5 py-3 text-sm font-bold text-ink">
-                      Live demo <ExternalLink size={14} aria-hidden />
+                      {t("Live demo", "Ver no ar")} <ExternalLink size={14} aria-hidden />
                     </a>
                   )}
                   {open.repo && (
                     <a href={open.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-cream/20 px-5 py-3 text-sm font-bold">
-                      Repository <FolderGit2 size={14} aria-hidden />
+                      {t("Repository", "Repositório")} <FolderGit2 size={14} aria-hidden />
                     </a>
                   )}
                 </div>
@@ -180,6 +184,7 @@ function GithubRepos() {
   const [failed, setFailed] = useState(false);
   const github = SOCIALS.find((s) => s.id === "github")!;
   const user = github.href.split("/").pop();
+  const { lang, t } = useLang();
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -198,29 +203,31 @@ function GithubRepos() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-lavender">git log --public</p>
-          <p className="mt-2 font-display text-3xl font-extrabold">Live from GitHub</p>
+          <p className="mt-2 font-display text-3xl font-extrabold">{t("Live from GitHub", "Ao vivo do GitHub")}</p>
         </div>
         <a href={github.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-cream/20 px-4 py-2 font-mono text-xs hover:border-lavender hover:text-lavender">
           {github.handle} <ExternalLink size={12} aria-hidden />
         </a>
       </div>
       <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-busy={!repos && !failed}>
-        {failed && <li className="text-sm text-cream/55">Couldn&apos;t reach GitHub right now — visit the profile directly.</li>}
+        {failed && <li className="text-sm text-cream/55">{t("Couldn't reach GitHub right now — visit the profile directly.", "Não consegui acessar o GitHub agora — visite o perfil direto.")}</li>}
         {!repos && !failed && [0, 1, 2].map((i) => <li key={i} className="h-28 animate-pulse rounded-2xl bg-cream/5" />)}
-        {repos?.length === 0 && <li className="text-sm text-cream/55">No public repositories yet.</li>}
+        {repos?.length === 0 && <li className="text-sm text-cream/55">{t("No public repositories yet.", "Ainda não há repositórios públicos.")}</li>}
         {repos?.map((r) => (
           <li key={r.id}>
             <a href={r.html_url} target="_blank" rel="noreferrer" className="block h-full rounded-2xl border border-cream/10 p-4 transition hover:border-lavender/50 hover:bg-lavender/5">
               <p className="flex items-center gap-2 font-mono text-sm font-bold text-cream">
                 <FolderGit2 size={14} className="text-lavender" aria-hidden /> {r.name}
               </p>
-              <p className="mt-2 line-clamp-2 text-xs text-cream/55">{r.description ?? "No description."}</p>
+              <p className="mt-2 line-clamp-2 text-xs text-cream/55">{r.description ?? t("No description.", "Sem descrição.")}</p>
               <p className="mt-3 flex items-center gap-3 font-mono text-[10px] text-cream/45">
                 {r.language && <span>{r.language}</span>}
                 <span className="flex items-center gap-1">
                   <Star size={10} aria-hidden /> {r.stargazers_count}
                 </span>
-                <span>updated {new Date(r.updated_at).toLocaleDateString("en-GB", { month: "short", year: "numeric" })}</span>
+                <span>
+                  {t("updated", "atualizado")} {new Date(r.updated_at).toLocaleDateString(lang === "pt" ? "pt-BR" : "en-GB", { month: "short", year: "numeric" })}
+                </span>
               </p>
             </a>
           </li>

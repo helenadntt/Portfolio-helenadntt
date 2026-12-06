@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
+import { useLang } from "@/components/experience/LangProvider";
 
 export type NetNode = {
   id: string;
@@ -32,6 +33,7 @@ export default function NodeNetwork({
   color?: string;
   initial?: string;
 }) {
+  const { t } = useLang();
   const [selected, setSelected] = useState<string>(initial ?? nodes[0].id);
   const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
   const connected = new Set(edges.filter(([a, b]) => a === selected || b === selected).flat());
@@ -90,11 +92,11 @@ export default function NodeNetwork({
         <AnimatePresence mode="wait">
           <motion.div key={current.id} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }}>
             <p className="font-mono text-[11px] uppercase tracking-[0.3em]" style={{ color }}>
-              {current.tag ?? "node"}
+              {current.tag ?? t("node", "nó")}
             </p>
             <p className="mt-3 font-display text-2xl font-extrabold">{current.label}</p>
             <p className="mt-3 leading-7 text-cream/70">{current.description}</p>
-            <p className="mt-6 font-mono text-[11px] uppercase tracking-widest text-cream/40">Connected to</p>
+            <p className="mt-6 font-mono text-[11px] uppercase tracking-widest text-cream/40">{t("Connected to", "Conectado a")}</p>
             <ul className="mt-2 flex flex-wrap gap-1.5">
               {[...connected]
                 .filter((id) => id !== current.id)

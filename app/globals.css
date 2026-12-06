@@ -206,3 +206,20 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
 }
+
+@page {
+  size: A4;
+  margin: 11mm 13mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1b1716 !important;
+    color-scheme: light !important;
+  }
+  .grain::after {
+    display: none !important;
+  }
+}

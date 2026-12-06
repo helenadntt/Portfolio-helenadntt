@@ -1,16 +1,18 @@
 "use client";
 
 import { motion, type MotionValue, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import HiddenBall from "@/components/experience/HiddenBall";
+import { useLang } from "@/components/experience/LangProvider";
 import { PROFILE } from "@/lib/content";
+import { CV_PDF } from "@/lib/cv";
 
 const STICKERS = [
   { label: "</dev>", cls: "left-[-8%] top-[14%] bg-lavender text-ink rotate-[-8deg]", depth: 30 },
   { label: "futevôlei ⚡", cls: "right-[-10%] top-[34%] bg-orange text-ink rotate-[6deg]", depth: 45 },
-  { label: "class rep", cls: "left-[-4%] bottom-[18%] bg-cream text-ink rotate-[4deg]", depth: 20 },
+  { label: "class rep", pt: "representante", cls: "left-[-4%] bottom-[18%] bg-cream text-ink rotate-[4deg]", depth: 20 },
   { label: "AWS SBG", cls: "right-[-6%] bottom-[8%] bg-terracotta text-cream rotate-[-5deg]", depth: 38 },
 ];
 
@@ -21,6 +23,8 @@ export default function Hero() {
   const rx = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), { stiffness: 120, damping: 14 });
   const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), { stiffness: 120, damping: 14 });
   const [scan, setScan] = useState(false);
+  const { lang, t, x } = useLang();
+  const pdf = CV_PDF[lang];
 
   return (
     <section aria-labelledby="hero-title" className="relative min-h-[100svh] overflow-hidden px-5 pb-16 pt-28 md:px-8 md:pt-32">
@@ -35,24 +39,24 @@ export default function Hero() {
           <div className="flex flex-wrap items-center gap-3">
             <span className="glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-cream/80">
               <span className="pulse-dot h-2 w-2 rounded-full bg-orange" aria-hidden />
-              Status: {PROFILE.status}
+              Status: {x(PROFILE.status)}
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-widest text-cream/45">{PROFILE.location}</span>
+            <span className="font-mono text-[11px] uppercase tracking-widest text-cream/45">{x(PROFILE.location)}</span>
           </div>
 
           <h1 id="hero-title" className="mt-8 font-display text-[clamp(2.4rem,4.9vw,5.4rem)] font-extrabold uppercase leading-[0.88] tracking-tight">
-            <span className="block">Not just code.</span>
-            <span className="text-outline block text-lavender">Not just a game.</span>
+            <span className="block">{t("Not just code.", "Não só código.")}</span>
+            <span className="text-outline block text-lavender">{t("Not just a game.", "Não só um jogo.")}</span>
             <span className="block">
-              A little bit of <span className="text-terracotta">everything.</span>
+              {t("A little bit of", "Um pouco de")} <span className="text-terracotta">{t("everything.", "tudo.")}</span>
             </span>
           </h1>
 
           <p className="mt-8 font-mono text-sm uppercase tracking-[0.2em] text-cream/80">
-            Computer Science student. Developer. Athlete. Creative mind.
+            {t("Computer Science student. Developer. Athlete. Creative mind.", "Estudante de Computação. Dev. Atleta. Mente criativa.")}
           </p>
           <p className="mt-5 max-w-xl leading-7 text-cream/65">
-            I&apos;m <strong className="text-cream">Helena Trombetta</strong>. {PROFILE.shortBio}
+            {t("I'm", "Eu sou a")} <strong className="text-cream">Helena Trombetta</strong>. {x(PROFILE.shortBio)}
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -60,13 +64,21 @@ export default function Hero() {
               href="#career-select"
               className="group inline-flex items-center gap-3 rounded-full bg-cream px-7 py-4 font-bold text-ink transition hover:bg-terracotta hover:text-cream"
             >
-              Select your career mode
+              {t("Select your career mode", "Escolha seu modo de carreira")}
               <ArrowDown size={18} className="transition group-hover:translate-y-0.5" aria-hidden />
             </a>
-            <span className="font-mono text-xs text-cream/40">
-              or press <kbd className="rounded border border-cream/20 px-1.5 py-0.5">↓</kbd> and explore
-            </span>
+            <a
+              href={pdf.href}
+              download={pdf.filename}
+              className="group inline-flex items-center gap-2.5 rounded-full border border-cream/25 px-6 py-4 font-bold text-cream transition hover:border-lavender hover:text-lavender"
+            >
+              <Download size={17} className="transition group-hover:translate-y-0.5" aria-hidden />
+              {t("Download CV", "Baixar CV")}
+            </a>
           </div>
+          <p className="mt-4 font-mono text-xs text-cream/40">
+            {t("or press", "ou aperte")} <kbd className="rounded border border-cream/20 px-1.5 py-0.5">↓</kbd> {t("and explore", "e explore")}
+          </p>
         </div>
 
         {/* interactive portrait */}
@@ -89,7 +101,7 @@ export default function Hero() {
             <div className="hud-corners relative aspect-[2/3] overflow-hidden rounded-[2rem] border border-cream/15 [--accent:#C66B4E]">
               <Image
                 src="/images/model/studio-06.webp"
-                alt="Portrait of Helena Trombetta, red curly hair, in a dark green studio"
+                alt={t("Portrait of Helena Trombetta, red curly hair, in a dark green studio", "Retrato de Helena Trombetta, cabelo ruivo cacheado, num estúdio verde-escuro")}
                 fill
                 preload
                 sizes="(max-width: 1024px) 90vw, 420px"
@@ -117,7 +129,7 @@ export default function Hero() {
             </div>
 
             {STICKERS.map((s) => (
-              <Sticker key={s.label} mx={mx} my={my} {...s} />
+              <Sticker key={s.label} mx={mx} my={my} label={s.pt ? t(s.label, s.pt) : s.label} cls={s.cls} depth={s.depth} />
             ))}
           </motion.div>
           <HiddenBall className="absolute -top-6 right-6" size={34} />
@@ -129,8 +141,15 @@ export default function Hero() {
         <div className="marquee flex w-max gap-10 whitespace-nowrap">
           {Array.from({ length: 2 }).map((_, k) => (
             <span key={k} className="flex gap-10">
-              <span>Model</span>✦<span>Developer</span>✦<span>Athlete</span>✦<span>Leader</span>✦<span>Curious mind</span>✦
-              <span>Model</span>✦<span>Developer</span>✦<span>Athlete</span>✦<span>Leader</span>✦<span>Curious mind</span>✦
+              {[0, 1].map((r) => (
+                <span key={r} className="flex gap-10">
+                  {[t("Model", "Modelo"), "Dev", t("Athlete", "Atleta"), t("Leader", "Líder"), t("Curious mind", "Mente curiosa")].map((w) => (
+                    <span key={w} className="flex gap-10">
+                      <span>{w}</span>✦
+                    </span>
+                  ))}
+                </span>
+              ))}
             </span>
           ))}
         </div>
