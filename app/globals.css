@@ -1,26 +1,208 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   HELENA.EXE — design tokens
+   ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --terracotta: #c66b4e;
+  --cream: #f6f0e7;
+  --plum: #452b48;
+  --lavender: #a98bcb;
+  --orange: #d98a55;
+  --charcoal: #292321;
+  --ink: #1b1716;
+
+  /* active mode accent (overridden by [data-mode]) */
+  --accent: var(--terracotta);
+  --accent-2: var(--lavender);
+}
+
+[data-mode="tech"] {
+  --accent: var(--lavender);
+  --accent-2: var(--terracotta);
+}
+[data-mode="model"] {
+  --accent: var(--cream);
+  --accent-2: var(--terracotta);
+}
+[data-mode="athlete"] {
+  --accent: var(--orange);
+  --accent-2: var(--cream);
+}
+[data-mode="leader"] {
+  --accent: var(--terracotta);
+  --accent-2: var(--lavender);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-terracotta: var(--terracotta);
+  --color-cream: var(--cream);
+  --color-plum: var(--plum);
+  --color-lavender: var(--lavender);
+  --color-orange: var(--orange);
+  --color-charcoal: var(--charcoal);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+
+  --font-display: var(--font-syne);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--ink);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(1200px 700px at 85% -10%, rgb(69 43 72 / 0.55), transparent 60%),
+    radial-gradient(900px 600px at -10% 30%, rgb(198 107 78 / 0.12), transparent 60%),
+    var(--ink);
+  background-attachment: fixed;
+  color: var(--cream);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--terracotta);
+  color: var(--cream);
+}
+
+/* Film grain overlay — pure CSS/SVG, no image request */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 8s steps(10) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+}
+
+/* Translucent HUD surfaces */
+.glass {
+  background: linear-gradient(140deg, rgb(246 240 231 / 0.07), rgb(246 240 231 / 0.02));
+  border: 1px solid rgb(246 240 231 / 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.hud-corners {
+  position: relative;
+}
+.hud-corners::before,
+.hud-corners::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--accent);
+  pointer-events: none;
+}
+.hud-corners::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.hud-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+.text-outline {
+  -webkit-text-stroke: 1.5px currentColor;
+  -webkit-text-fill-color: transparent;
+}
+
+.blink {
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(217 138 85 / 0.6); }
+  50% { box-shadow: 0 0 0 6px rgb(217 138 85 / 0); }
+}
+
+.marquee {
+  animation: marquee 30s linear infinite;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.edge-flow {
+  stroke-dasharray: 4 6;
+  animation: edge-flow 1.6s linear infinite;
+}
+@keyframes edge-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+/* Focus visibility everywhere */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain::after {
+    animation: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
