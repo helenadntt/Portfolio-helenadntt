@@ -5,8 +5,7 @@
  *  - Adicione itens em RECOMMENDATIONS. Categoria vazia mostra um cartão "Helena to add".
  *  - `note` é o "por que eu recomendo" — curto, na sua voz.
  *  - `link` é opcional (Spotify, Goodreads, IMDb, site oficial, docs...).
- *  - Playlist: cole o link do Spotify em SPOTIFY_PLAYLIST_URL
- *    (ex.: "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M").
+ *  - Playlists: adicione em SPOTIFY_PLAYLISTS ({ title, url }), uma por linha.
  *
  * Nada aqui foi inventado: tudo veio da Helena. Categorias vazias mostram placeholder.
  */
@@ -87,12 +86,18 @@ export const RECOMMENDATIONS: Recommendation[] = [
   { category: "series", group: "Drama, musical & teen nostalgia", title: "Classic Disney Channel series" },
 ];
 
-/** Link público de uma playlist do Spotify. Vazio = a seção mostra um placeholder. */
-export const SPOTIFY_PLAYLIST_URL = "";
+/**
+ * Playlists do Spotify (pode ter várias). Vazio = a seção mostra "loading…".
+ * Ex.: { title: "Treino", url: "https://open.spotify.com/playlist/..." }
+ */
+export const SPOTIFY_PLAYLISTS: { title: string; url: string }[] = [];
 
 /** What Helena is learning right now (shown in Tech Mode). Empty = placeholder. */
 export const NOW_LEARNING: { topic: string; why?: string }[] = [
-  // { topic: "Docker", why: "Para colocar meus projetos Spring em containers." },
+  { topic: "Go" },
+  { topic: "Ruby" },
+  { topic: "Angular" },
+  { topic: "React" },
 ];
 
 export function spotifyEmbedUrl(url: string): string | null {

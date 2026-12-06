@@ -12,7 +12,7 @@ const STATUS_COLOR: Record<Project["status"], string> = {
   Live: "bg-lavender text-ink",
   Building: "bg-orange text-ink",
   Exploration: "bg-cream/15 text-cream",
-  Placeholder: "border border-dashed border-orange/60 text-orange",
+  Loading: "border border-dashed border-orange/60 text-orange",
 };
 
 export default function DevLab() {

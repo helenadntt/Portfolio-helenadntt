@@ -128,7 +128,7 @@ export type Project = {
   slug: string;
   title: string;
   subtitle: string;
-  status: "Live" | "Building" | "Exploration" | "Placeholder";
+  status: "Live" | "Building" | "Exploration" | "Loading";
   categories: ProjectCategory[];
   stack: string[];
   purpose: string;
@@ -186,10 +186,10 @@ export const PROJECTS: Project[] = [
     slug: "next-case-study",
     title: "Next case study",
     subtitle: "Slot reserved for a data / database project.",
-    status: "Placeholder",
+    status: "Loading",
     categories: ["Data"],
     stack: ["SQL", "PostgreSQL"],
-    purpose: "PLACEHOLDER — Helena will add a real project here.",
+    purpose: "Loading the next case study…",
     problem: "—",
     process: "—",
     contribution: "—",
@@ -295,9 +295,9 @@ export const ATHLETE_JOURNEY = [
 
 /** Real sporting milestones, as sent by Helena. Add `year` when known — never invent. */
 export const SPORT_MILESTONES: { place: string; title: string; detail: string; year?: string }[] = [
-  { place: "1st", title: "1º Circuito Rei do Shark", detail: "Champion · Women's B+C" },
-  { place: "2nd", title: "Women's B+C tournament", detail: "Runner-up · Women's B+C" },
-  { place: "3rd", title: "Torneio Redinha Point", detail: "Third place · Mixed" },
+  { place: "1st", year: "2025", title: "1º Circuito Rei do Shark", detail: "Champion · Women's B+C" },
+  { place: "2nd", year: "2026", title: "Circuito Rei do Shark", detail: "Runner-up · Women's B+C" },
+  { place: "3rd", year: "2026", title: "Torneio Redinha Point", detail: "Third place · Mixed" },
 ];
 
 /* ------------------------------------------------------------------ */

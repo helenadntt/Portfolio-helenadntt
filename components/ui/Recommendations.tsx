@@ -8,7 +8,7 @@ import {
   NOW_LEARNING,
   REC_CATEGORIES,
   RECOMMENDATIONS,
-  SPOTIFY_PLAYLIST_URL,
+  SPOTIFY_PLAYLISTS,
   spotifyEmbedUrl,
   type RecCategory,
   type Recommendation,
@@ -21,7 +21,7 @@ export default function Recommendations({ categories, withPlaylist = false }: { 
   const pool = RECOMMENDATIONS.filter((r) => categories.includes(r.category));
   const visible = tab === "all" ? pool : pool.filter((r) => r.category === tab);
   const shownCats = tab === "all" ? categories : [tab];
-  const embed = withPlaylist ? spotifyEmbedUrl(SPOTIFY_PLAYLIST_URL) : null;
+  const playlists = withPlaylist ? SPOTIFY_PLAYLISTS.map((p) => ({ ...p, embed: spotifyEmbedUrl(p.url) })).filter((p) => p.embed) : [];
 
   function shuffle() {
     const options = visible.filter((r) => r !== pick);
@@ -89,7 +89,7 @@ export default function Recommendations({ categories, withPlaylist = false }: { 
                   <p className="mt-1 text-sm text-cream/50">{REC_CATEGORIES[cat].hint}</p>
                 </div>
                 <div className="mt-4">
-                  <PlaceholderTag>Helena to add</PlaceholderTag>
+                  <PlaceholderTag>List coming soon</PlaceholderTag>
                 </div>
               </div>
             );
@@ -137,18 +137,25 @@ export default function Recommendations({ categories, withPlaylist = false }: { 
 
       {withPlaylist && (
         <div className="mt-10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-cream/50">On repeat · playlist</p>
-          {embed ? (
-            <iframe
-              title="Helena's playlist on Spotify"
-              src={embed}
-              loading="lazy"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              className="mt-3 h-[352px] w-full rounded-2xl border-0"
-            />
+          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-cream/50">On repeat · playlists</p>
+          {playlists.length > 0 ? (
+            <div className="mt-3 grid gap-4 md:grid-cols-2">
+              {playlists.map((p) => (
+                <div key={p.url}>
+                  <p className="mb-2 font-display text-lg font-bold">{p.title}</p>
+                  <iframe
+                    title={`Helena's playlist: ${p.title}`}
+                    src={p.embed!}
+                    loading="lazy"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    className="h-[352px] w-full rounded-2xl border-0"
+                  />
+                </div>
+              ))}
+            </div>
           ) : (
             <div className="mt-3 rounded-3xl border border-dashed border-cream/20 p-6">
-              <PlaceholderTag>Playlist — Helena to add a Spotify link</PlaceholderTag>
+              <PlaceholderTag>Playlists coming soon</PlaceholderTag>
             </div>
           )}
         </div>
@@ -179,7 +186,7 @@ export function NowLearning() {
       <p className="text-[11px] uppercase tracking-[0.3em] text-lavender">$ cat now_learning.txt</p>
       {NOW_LEARNING.length === 0 ? (
         <div className="mt-4">
-          <PlaceholderTag>Helena to add what she&apos;s studying now</PlaceholderTag>
+          <PlaceholderTag>Coming soon</PlaceholderTag>
         </div>
       ) : (
         <ul className="mt-4 space-y-3">

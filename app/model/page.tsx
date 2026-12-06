@@ -65,7 +65,7 @@ export default function ModelPage() {
             </div>
           </Reveal>
           <Reveal className="mt-8 rounded-3xl border border-dashed border-cream/20 p-6">
-            <PlaceholderTag>Behind-the-scenes stories — awaiting Helena&apos;s content</PlaceholderTag>
+            <PlaceholderTag>Stories coming soon</PlaceholderTag>
             <p className="mt-3 max-w-2xl text-cream/65">Productions, campaigns and what happens between the shots will be told here, in Helena&apos;s words.</p>
           </Reveal>
         </Section>

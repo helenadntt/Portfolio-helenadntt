@@ -81,7 +81,7 @@ export default function TechPage() {
             kicker="01 / Dev Lab"
             title="Things I build"
             accent="(and debug)."
-            intro="Real projects only. Click a window to open its case study. Empty slots are honest placeholders — they'll be filled as projects ship."
+            intro="Real projects only. Click a window to open its case study. Slots still loading are filled as projects ship."
           />
           <DevLab />
         </Section>

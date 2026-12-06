@@ -99,7 +99,7 @@ export default function LeaderPage() {
                 })}
               </ul>
               <div className="mt-8">
-                <PlaceholderTag>Events & photos — awaiting Helena&apos;s content</PlaceholderTag>
+                <PlaceholderTag>Events and photos coming soon</PlaceholderTag>
               </div>
             </Reveal>
           </div>

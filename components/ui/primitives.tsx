@@ -48,12 +48,18 @@ export function SectionHeader({
   );
 }
 
-/** Visibly marks content that is waiting for Helena's real information. */
-export function PlaceholderTag({ children = "Placeholder — awaiting real content" }: { children?: ReactNode }) {
+/**
+ * Marks content that is still on its way. Visitors see a "loading…" state;
+ * `children` describes what is coming (screen readers + code notes).
+ */
+export function PlaceholderTag({ children = "More content coming soon" }: { children?: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-orange/60 bg-orange/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-orange">
-      <span className="h-1.5 w-1.5 rounded-full bg-orange" aria-hidden />
-      {children}
+    <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-accent/50 bg-accent/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-accent">
+      <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+      <span aria-hidden>
+        loading<span className="blink">…</span>
+      </span>
+      <span className="sr-only">{children}</span>
     </span>
   );
 }

@@ -100,7 +100,7 @@ export default function AthletePage() {
                   <p className="mt-2 font-display text-2xl font-bold">{j.title}</p>
                   <p className="mt-2 text-cream/70">{j.text}</p>
                   <div className="mt-5">
-                    <PlaceholderTag>Awaiting Helena&apos;s details</PlaceholderTag>
+                    <PlaceholderTag>Story coming soon</PlaceholderTag>
                   </div>
                 </Reveal>
               </li>
